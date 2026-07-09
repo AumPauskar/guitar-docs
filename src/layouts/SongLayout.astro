@@ -38,7 +38,7 @@ const { title } = Astro.props;
   <body>
     <div class="container">
       <header>
-        <a href="/songs" class="logo">
+        <a href={import.meta.env.BASE_URL} class="logo">
           <span>🎸</span> GuitarBook
         </a>
         <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Theme">

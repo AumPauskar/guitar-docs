@@ -78,7 +78,7 @@ const difficulties = [...new Set(songs.map(song => song.data.difficulty).filter(
             data-artist={song.data.artist} 
             data-difficulty={song.data.difficulty || ""}
           >
-            <a href={`/songs/${song.id}/`} class="song-card">
+            <a href={`${import.meta.env.BASE_URL}songs/${song.id}/`} class="song-card">
               <div class="song-card-info">
                 <span class="song-card-title">{song.data.title}</span>
                 <span class="song-card-artist">{song.data.artist}</span>
