@@ -1,19 +1,154 @@
 ---
 import { getCollection } from "astro:content";
+import SongLayout from "../../layouts/SongLayout.astro";
 
 const songs = await getCollection("songs");
 ---
 
-<h1>🎸 My Guitar Book</h1>
+<SongLayout title="🎸 My Guitar Book">
+  <div class="songs-list-container">
+    <div class="list-header">
+      <h1>🎸 My Guitar Book</h1>
+      <p class="subtitle">Your digital chord library and practice workspace.</p>
+    </div>
 
-<ul>
-{
-songs.map(song => (
-<li>
-<a href={`/songs/${song.id}/`}>
-{song.data.title} — {song.data.artist}
-</a>
-</li>
-))
-}
-</ul>
+    <div class="songs-grid">
+      {
+        songs.map(song => (
+          <a href={`/songs/${song.id}/`} class="song-card">
+            <div class="song-card-info">
+              <span class="song-card-title">{song.data.title}</span>
+              <span class="song-card-artist">{song.data.artist}</span>
+            </div>
+            <div class="song-card-meta">
+              {song.data.difficulty && (
+                <span class={`difficulty-badge ${song.data.difficulty.toLowerCase()}`}>
+                  {song.data.difficulty}
+                </span>
+              )}
+              {song.data.capo !== undefined && (
+                <span class="capo-badge">Capo {song.data.capo}</span>
+              )}
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</SongLayout>
+
+<style>
+  .songs-list-container {
+    padding: 1rem 0;
+  }
+
+  .list-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .list-header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 1.1rem;
+  }
+
+  .songs-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .songs-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .song-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    color: var(--text);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+  }
+
+  .song-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+    border-color: var(--accent);
+    opacity: 1; /* override generic hover opacity change */
+  }
+
+  .song-card-info {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.25rem;
+  }
+
+  .song-card-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    color: var(--text);
+  }
+
+  .song-card-artist {
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  .song-card-meta {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .difficulty-badge {
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  .difficulty-badge.beginner {
+    background: #def7ec;
+    color: #03543f;
+  }
+
+  [data-theme="dark"] .difficulty-badge.beginner {
+    background: #052e16;
+    color: #86efac;
+  }
+
+  .difficulty-badge.intermediate {
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  [data-theme="dark"] .difficulty-badge.intermediate {
+    background: #451a03;
+    color: #fde047;
+  }
+
+  .capo-badge {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+</style>

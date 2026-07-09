@@ -1,5 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
+import SongLayout from "../../layouts/SongLayout.astro";
+import "../../styles/song.css";
 
 export async function getStaticPaths() {
   const songs = await getCollection("songs");
@@ -22,50 +24,81 @@ export async function getStaticPaths() {
 const { song, Content } = Astro.props;
 ---
 
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>{song.data.title}</title>
+<SongLayout title={`${song.data.title} — ${song.data.artist}`}>
+  <article class="song-container">
+    <div class="song-header">
+      <h1 class="song-title">{song.data.title}</h1>
+      <div class="song-artist">by {song.data.artist}</div>
+      
+      <div class="song-meta">
+        {song.data.capo !== undefined && (
+          <span class="meta-badge">
+            <span>🔑</span> Capo: {song.data.capo}
+          </span>
+        )}
+        <span class="meta-badge">
+          <span>⚙️</span> Tuning: {song.data.tuning}
+        </span>
+        {song.data.key && (
+          <span class="meta-badge">
+            <span>🎼</span> Key: {song.data.key}
+          </span>
+        )}
+        {song.data.difficulty && (
+          <span class="meta-badge">
+            <span>📈</span> Difficulty: {song.data.difficulty}
+          </span>
+        )}
+        {song.data.tags.map(tag => (
+          <span class="tag-pill">#{tag}</span>
+        ))}
+      </div>
+    </div>
 
-  <style>
-    body{
-      max-width:900px;
-      margin:auto;
-      padding:40px;
-      font-family:system-ui;
-      line-height:1.7;
-    }
+    <div class="song-content">
+      <Content />
+    </div>
+  </article>
 
-    pre{
-      background:#111;
-      color:#7CFC00;
-      padding:1rem;
-      border-radius:10px;
-      overflow-x:auto;
-      font-family:Consolas, monospace;
-      font-size:15px;
-    }
+  <!-- Client-side script to identify and style chord lines -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Find all pre elements, specifically the ones rendering code
+      const preBlocks = document.querySelectorAll("pre");
 
-    .meta{
-      color:#666;
-      margin-bottom:2rem;
-    }
-  </style>
-</head>
+      preBlocks.forEach(pre => {
+        const codeElement = pre.querySelector("code");
+        if (!codeElement) return;
 
-<body>
+        // Check if the lines contain chords
+        const text = codeElement.innerHTML;
+        const lines = text.split("\n");
 
-<h1>{song.data.title}</h1>
+        const processedLines = lines.map(line => {
+          // Decode HTML entities (like &nbsp; or other characters) for regex checks
+          const tempElement = document.createElement("div");
+          tempElement.innerHTML = line;
+          const plainText = tempElement.innerText.trim();
 
-<div class="meta">
-Artist: {song.data.artist}<br>
-Capo: {song.data.capo}<br>
-Tuning: {song.data.tuning}
-</div>
+          if (plainText.length === 0) return line;
 
-<article>
-  <Content />
-</article>
+          // Split line by whitespace to check if they are chord symbols
+          const tokens = plainText.split(/\s+/);
+          
+          // Regex matching common chord shapes (A-G with flats/sharps, minors, majors, numbers, slash chords)
+          const chordPattern = /^[A-G][b#]?(?:m|maj|min|dim|aug|sus|add|\d)?(?:\/[A-G][b#]?)?$/;
+          
+          const isChordLine = tokens.every(token => chordPattern.test(token));
 
-</body>
-</html>
+          if (isChordLine) {
+            return `<span class="chord-line">${line}</span>`;
+          }
+
+          return line;
+        });
+
+        codeElement.innerHTML = processedLines.join("\n");
+      });
+    });
+  </script>
+</SongLayout>
