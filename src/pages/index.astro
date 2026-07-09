@@ -7,6 +7,9 @@ const songs = await getCollection("songs");
 // Extract unique artists and difficulties for filter options
 const artists = [...new Set(songs.map(song => song.data.artist).filter(Boolean))].sort();
 const difficulties = [...new Set(songs.map(song => song.data.difficulty).filter(Boolean))].sort();
+
+// Normalize base path to guarantee a trailing slash
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 ---
 
 <SongLayout title="🎸 My Guitar Book">
@@ -78,7 +81,7 @@ const difficulties = [...new Set(songs.map(song => song.data.difficulty).filter(
             data-artist={song.data.artist} 
             data-difficulty={song.data.difficulty || ""}
           >
-            <a href={`${import.meta.env.BASE_URL}songs/${song.id}/`} class="song-card">
+            <a href={`${base}songs/${song.id}/`} class="song-card">
               <div class="song-card-info">
                 <span class="song-card-title">{song.data.title}</span>
                 <span class="song-card-artist">{song.data.artist}</span>
