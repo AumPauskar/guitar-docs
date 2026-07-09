@@ -1,0 +1,71 @@
+---
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const songs = await getCollection("songs");
+
+  return await Promise.all(
+    songs.map(async (song) => {
+      const rendered = await render(song);
+
+      return {
+        params: { slug: song.id },
+        props: {
+          song,
+          Content: rendered.Content,
+        },
+      };
+    })
+  );
+}
+
+const { song, Content } = Astro.props;
+---
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{song.data.title}</title>
+
+  <style>
+    body{
+      max-width:900px;
+      margin:auto;
+      padding:40px;
+      font-family:system-ui;
+      line-height:1.7;
+    }
+
+    pre{
+      background:#111;
+      color:#7CFC00;
+      padding:1rem;
+      border-radius:10px;
+      overflow-x:auto;
+      font-family:Consolas, monospace;
+      font-size:15px;
+    }
+
+    .meta{
+      color:#666;
+      margin-bottom:2rem;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>{song.data.title}</h1>
+
+<div class="meta">
+Artist: {song.data.artist}<br>
+Capo: {song.data.capo}<br>
+Tuning: {song.data.tuning}
+</div>
+
+<article>
+  <Content />
+</article>
+
+</body>
+</html>
