@@ -55,14 +55,53 @@ const { song, Content } = Astro.props;
       </div>
     </div>
 
-    <!-- Visual Chord Shapes Guide -->
-    <div id="chord-guide" class="chord-guide-section" style="display: none;">
-      <div class="chord-guide-title">
-        <span>📖</span> Chords in this song
+    <!-- Visual Chord Shapes & Strumming Guide -->
+    <div class="guides-grid">
+      <div id="chord-guide" class="chord-guide-section" style="display: none;">
+        <div class="chord-guide-title">
+          <span>📖</span> Chords in this song
+        </div>
+        <div id="chord-diagrams" class="chord-diagrams-grid">
+          <!-- Rendered dynamically by script -->
+        </div>
       </div>
-      <div id="chord-diagrams" class="chord-diagrams-grid">
-        <!-- Rendered dynamically by script -->
-      </div>
+
+      {song.data.strumming && (
+        <div class="strumming-guide-section">
+          <div class="chord-guide-title">
+            <span>🥁</span> Strumming Pattern
+          </div>
+          <div class="strumming-pattern-display">
+            {song.data.strumming.replace(/\s+/g, '').split('').map((char) => {
+              if (char.toUpperCase() === 'D') {
+                return (
+                  <div class="strum-step down">
+                    <span class="arrow">↓</span>
+                    <span class="label">Down</span>
+                  </div>
+                );
+              }
+              if (char.toUpperCase() === 'U') {
+                return (
+                  <div class="strum-step up">
+                    <span class="arrow">↑</span>
+                    <span class="label">Up</span>
+                  </div>
+                );
+              }
+              if (char === '-') {
+                return (
+                  <div class="strum-step rest">
+                    <span class="arrow">·</span>
+                    <span class="label">Miss</span>
+                  </div>
+                );
+              }
+              return null;
+            })}
+          </div>
+        </div>
+      )}
     </div>
 
     <div class="song-content">

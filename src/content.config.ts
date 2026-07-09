@@ -12,6 +12,7 @@ const songs = defineCollection({
         key: z.string().optional(),
         difficulty: z.string().optional(),
         tags: z.array(z.string()).default([]),
+        strumming: z.string().optional(),
     }),
 });
 

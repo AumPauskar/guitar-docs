@@ -163,3 +163,81 @@
   height: 90px;
 }
 
+/* Guides Grid Layout */
+.guides-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+  .guides-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+}
+
+.chord-guide-section,
+.strumming-guide-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 0; /* Handled by grid gap */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+/* Strumming Guide Styles */
+.strumming-pattern-display {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.strum-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.4rem;
+  width: 46px;
+}
+
+.strum-step.down .arrow {
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.strum-step.up .arrow {
+  color: #10b981;
+  font-weight: 800;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+[data-theme="dark"] .strum-step.up .arrow {
+  color: #34d399;
+}
+
+.strum-step.rest .arrow {
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.strum-step .label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 0.2rem;
+}
+
+

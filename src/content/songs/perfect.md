@@ -7,6 +7,7 @@ difficulty: Beginner
 tags:
   - Pop
   - Acoustic
+strumming: "D - D U D U"
 ---
 
 # Intro
